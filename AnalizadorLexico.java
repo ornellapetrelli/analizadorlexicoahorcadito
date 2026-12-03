@@ -81,7 +81,7 @@ private static final String[] RESERVADAS = {
 
       private boolean esReservada(String lexema) {
         for (String r : RESERVADAS) {
-            if (r.equals(lexema)) {
+           if (r.equals(lexema)) {
                 return true;
             }
         }
@@ -156,7 +156,7 @@ public Token leerOperador() {
             char siguiente = texto.charAt(posicion);
 
             if (primero == '+' && (siguiente == '+' || siguiente == '=')) {
-            avanzar();
+            posicion++;
             } else if (primero == '-' && (siguiente == '-' || siguiente == '=')) {
         avanzar();
       } else if ((primero == '*' || primero == '/' || primero == '%') && siguiente == '=') {
@@ -164,7 +164,7 @@ public Token leerOperador() {
       } else if ((primero == '=' || primero == '<' || primero == '>' || primero == '!') && siguiente == '=') {
           avanzar();
             } else if (primero == '&' && siguiente == '&') {
-                avanzar();
+                posicion++;
             } else if (primero == '|' && siguiente == '|') {
              avanzar();
             }
@@ -264,8 +264,7 @@ public void saltarComentarioBloque() {
     errores.add("Error lexico en linea " + lineaInicio + ", columna " + columnaInicio + ": comentario sin cerrar");
 }
 
-
-    public ArrayList<Token> analizar() {
+ public ArrayList<Token> analizar() {
     ArrayList<Token> tokens = new ArrayList<>();
     while (posicion < texto.length()) {
 
