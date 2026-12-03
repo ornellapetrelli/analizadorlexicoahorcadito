@@ -4,22 +4,16 @@ public class AnalizadorLexico {
     private String texto;
     private int posicion;
 
-    // posicion actual dentro del texto (para informar donde esta cada token o error)
     private int linea;
     private int columna;
 
-    // linea y columna donde empieza el token que se esta leyendo
     private int lineaInicio;
     private int columnaInicio;
 
-    // lista de mensajes de error lexico
     private ArrayList<String> errores; 
 
-    // tabla de simbolos: guarda la primera aparicion de cada identificador
     private ArrayList<Token> tablaSimbolos;
 
-
-// todas las palabras reservadas de Java (true, false y null son literales, pero tampoco se pueden usar como nombres)
 private static final String[] RESERVADAS = {
         "abstract", "assert", "boolean", "break", "byte", "case", "catch",
         "char", "class", "const", "continue", "default", "do", "double",
@@ -60,7 +54,6 @@ private static final String[] RESERVADAS = {
         posicion++;
     }
 
-    // devuelve el caracter que sigue al actual (o 0 si no hay mas texto)
     private char siguiente(){
         if (posicion + 1 < texto.length()) {
             return texto.charAt(posicion + 1);
@@ -68,12 +61,10 @@ private static final String[] RESERVADAS = {
         return 0;
     }
 
-    // crea un token con la linea y columna donde empezo
     private Token crearToken(String tipo, String lexema){
         return new Token(tipo, lexema, lineaInicio, columnaInicio);
     }
-
-    // guarda un mensaje de error lexico y devuelve el token ERROR
+    
     private Token crearError(String lexema, String mensaje){
         errores.add("Error lexico en linea " + lineaInicio + ", columna " + columnaInicio + ": " + mensaje);
         return crearToken("ERROR", lexema);
@@ -87,7 +78,7 @@ private static final String[] RESERVADAS = {
         }
         return false;
     }
-    
+
     private void agregarSimbolo(Token t){
         for (Token s : tablaSimbolos) {
             if (s.getLexema().equals(t.getLexema())) {
@@ -104,7 +95,6 @@ private static final String[] RESERVADAS = {
             avanzar();
         }
 
-        // si hay un punto seguido de un digito, es un numero decimal
         if (posicion < texto.length() && texto.charAt(posicion) == '.' && Character.isDigit(siguiente())) {
             avanzar();
             while (posicion < texto.length() && Character.isDigit(texto.charAt(posicion))) {
@@ -223,9 +213,6 @@ public Token leerCaracter() {
             return crearToken("CARACTER", texto.substring(inicio, posicion));
         }
     }
-
-    // caracter mal formado (por ejemplo 'ab'): si mas adelante en la misma linea hay
-    // una comilla de cierre, se toma todo hasta ahi como un solo error
     int fin = posicion;
     while (fin < texto.length() && texto.charAt(fin) != '\'' && texto.charAt(fin) != '\n') {
         fin++;

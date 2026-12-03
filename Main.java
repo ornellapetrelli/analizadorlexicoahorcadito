@@ -5,10 +5,8 @@ import java.util.ArrayList;
 public class Main {
     public static void main(String[] args) throws Exception {
 
-        // el archivo a analizar se puede pasar por parametro: java Main archivo.java
-        // si no se pasa nada, se analiza Ahorcadito.java
-        String archivo = "Ahorcadito.java";
-        //String archivo = "pruebas/prueba_completa.txt";
+        // String archivo = "Ahorcadito.java";
+        String archivo = "pruebas/prueba_completa.txt";
         // String archivo = "pruebas/prueba_errores.txt";
         if (args.length > 0) {
             archivo = args[0];
@@ -29,7 +27,6 @@ public class Main {
         System.out.println();
         System.out.println("tokens: " + tokens.size());
 
-        // cantidad de tokens de cada tipo
         System.out.println();
         System.out.println("===== CANTIDAD POR TIPO =====");
         ArrayList<String> tipos = new ArrayList<>();
