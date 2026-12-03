@@ -87,8 +87,7 @@ private static final String[] RESERVADAS = {
         }
         return false;
     }
-
-    // agrega el identificador a la tabla de simbolos si todavia no estaba
+    
     private void agregarSimbolo(Token t){
         for (Token s : tablaSimbolos) {
             if (s.getLexema().equals(t.getLexema())) {
@@ -98,7 +97,6 @@ private static final String[] RESERVADAS = {
         tablaSimbolos.add(t);
     }
 
-    // numeros enteros (123) y decimales (3.14)
     public Token leerNumero(){
 
         int inicio = posicion;
@@ -128,7 +126,6 @@ public Token error() {
         public Token leerIdentificador(){
 
         int inicio = posicion;
-        // en Java un identificador puede tener letras, digitos, _ y $
         while (posicion < texto.length() && (Character.isLetterOrDigit(texto.charAt(posicion)) || texto.charAt(posicion) == '_' || texto.charAt(posicion) == '$')) {
             avanzar();
         }
@@ -195,17 +192,16 @@ private String tipoOperador(String op) {
 
 public Token leerCadena() {
     int inicio = posicion;
-    avanzar();   // comilla de apertura
-    // una cadena termina en la comilla de cierre; si llega un salto de linea quedo sin cerrar
+    avanzar();   
     while (posicion < texto.length() && texto.charAt(posicion) != '"' && texto.charAt(posicion) != '\n') {
         if (texto.charAt(posicion) == '\\' && posicion + 1 < texto.length()) {
-            avanzar();   // la barra invertida
+            avanzar();  
         }
         avanzar();
     }
 
     if (posicion < texto.length() && texto.charAt(posicion) == '"') {
-        avanzar();   // comilla de cierre
+        avanzar();  
         return crearToken("CADENA", texto.substring(inicio, posicion));
     }
     return crearError(texto.substring(inicio, posicion), "cadena sin cerrar");
@@ -214,16 +210,16 @@ public Token leerCadena() {
 
 public Token leerCaracter() {
     int inicio = posicion;
-    avanzar();   // comilla de apertura
+    avanzar();  
 
     if (posicion < texto.length() && texto.charAt(posicion) != '\'' && texto.charAt(posicion) != '\n') {
         if (texto.charAt(posicion) == '\\' && posicion + 1 < texto.length()) {
-            avanzar();   // la barra invertida de un escape como '\n'
+            avanzar();   
         }
-        avanzar();   // el caracter
+        avanzar();  
 
         if (posicion < texto.length() && texto.charAt(posicion) == '\'') {
-            avanzar();   // comilla de cierre
+            avanzar();  
             return crearToken("CARACTER", texto.substring(inicio, posicion));
         }
     }
@@ -251,8 +247,8 @@ public void saltarComentarioLinea() {
 
 // comentario de varias lineas: /* ... */
 public void saltarComentarioBloque() {
-    avanzar();   // la barra
-    avanzar();   // el asterisco
+    avanzar();  
+    avanzar();   
     while (posicion < texto.length()) {
         if (texto.charAt(posicion) == '*' && siguiente() == '/') {
             avanzar();
