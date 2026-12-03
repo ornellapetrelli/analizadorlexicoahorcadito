@@ -7,7 +7,9 @@ public class Main {
 
         // el archivo a analizar se puede pasar por parametro: java Main archivo.java
         // si no se pasa nada, se analiza Ahorcadito.java
-        String archivo = "Ahorcadito.java";
+        // String archivo = "Ahorcadito.java";
+        //String archivo = "pruebas/prueba_completa.txt";
+        String archivo = "pruebas/prueba_errores.txt";
         if (args.length > 0) {
             archivo = args[0];
         }

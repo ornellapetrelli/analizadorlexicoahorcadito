@@ -13,7 +13,7 @@ public class AnalizadorLexico {
     private int columnaInicio;
 
     // lista de mensajes de error lexico
-    private ArrayList<String> errores;
+    private ArrayList<String> errores; 
 
     // tabla de simbolos: guarda la primera aparicion de cada identificador
     private ArrayList<Token> tablaSimbolos;
@@ -288,9 +288,9 @@ public void saltarComentarioBloque() {
     tokens.add(leerCadena());
         } else if (c == '\'') {
     tokens.add(leerCaracter());
-        } else if ("(){}[];,.:@".indexOf(c) != -1) {   // se agregaron el punto, los dos puntos y @ (anotaciones como @Override)
+        } else if ("(){}[];,.:@".indexOf(c) != -1) {   
     tokens.add(leerDelimitador());
-        } else if ("=<>+-!*/%&|?".indexOf(c) != -1) {   // se agregaron % y ?
+        } else if ("=<>+-!*/%&|?".indexOf(c) != -1) {  
     tokens.add(leerOperador());
       } else {
     tokens.add(error());
